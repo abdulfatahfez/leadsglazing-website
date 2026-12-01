@@ -32,6 +32,7 @@ body {
 }
 img { max-width: 100%; height: auto; display: block; }
 picture { display: contents; }
+picture > source { display: none; }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3, h4, p { margin: 0; }
 
@@ -113,6 +114,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .footer-grid li { list-style: none; margin-bottom: 8px; }
 .footer-grid ul { padding: 0; margin: 0; }
 .footer-grid a:hover { color: var(--gold); }
+.footer-hours { color: var(--grey); font-size: 14px; margin-top: 6px; }
 .wordmark { font-weight: 800; font-size: 13.6vw; line-height: .8; letter-spacing: -0.06em; text-transform: uppercase; color: var(--thunder); white-space: nowrap; text-align: center; margin-bottom: -2vw; user-select: none; }
 .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--ironside); padding: 18px var(--pad); border-top: 1px solid var(--jungle); position: relative; background: var(--onyx); }
 

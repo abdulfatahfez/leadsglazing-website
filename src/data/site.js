@@ -138,3 +138,97 @@ export const values = [
   { title: "Sustainability", text: "Energy-conscious choices that keep spaces bright and cooler." },
   { title: "Customer first", text: "Clear communication and a professional experience from first visit to handover." },
 ];
+
+// Opening hours (owner, 30 Nov 2026) and map points (owner's Google Maps links, 30 Nov 2026).
+export const hours = { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "08:00", closes: "18:00", text: "Monday to Saturday, 8am to 6pm. Closed on Sunday." };
+export const foundingDate = "2017-08-01"; // owner, 30 Nov 2026
+export const geo = { abuja: { lat: 9.060916, lng: 7.418625 }, bida: { lat: 9.046709, lng: 5.999851 } };
+// Public profiles that belong to this business (linked as sameAs in structured data).
+export const profiles = [
+  "https://www.instagram.com/leadsglazing/",
+  "https://www.google.com/maps?cid=3606994961033689799",
+];
+
+// One page per service at /services/<page>/. Tags pull matching photos from `projects`.
+// FAQs use only facts the owner has confirmed: no prices, timelines or warranties unless stated.
+export const servicePages = {
+  "windows-doors": {
+    page: "aluminium-windows-doors-abuja",
+    h1: "Aluminium windows and doors in Abuja",
+    seoTitle: "Aluminium Windows & Doors in Abuja",
+    intro: "Leads Glazing supplies, fabricates and installs aluminium windows and doors for homes, offices, schools and institutions across Abuja, the FCT and Niger State. Every opening is measured on site, fabricated to size and fitted with quality hardware and seals.",
+    tags: ["Windows & Doors", "Doors"],
+    faqs: [
+      { q: "What types of aluminium windows do you install?", a: "Casement, sliding and pivot windows, fanlights and fixed glazing, with burglary-proof options. We also build sunrooms for homes in Abuja." },
+      { q: "Do you make aluminium doors as well?", a: "Yes. We fabricate and install hinged and sliding aluminium doors, swing doors for entrances and glass doors for offices." },
+    ],
+  },
+  "curtain-wall": {
+    page: "curtain-wall-glass-facade-abuja",
+    h1: "Curtain walls and glass facades in Abuja",
+    seoTitle: "Curtain Wall & Glass Facade Installation in Abuja",
+    intro: "We install weather-tight curtain walls, spider (point-fixed) glazing and ACP cladding for commercial buildings, auditoriums and institutions. Our curtain wall work runs from Abuja and the FCT to Obafemi Awolowo University in Ile-Ife.",
+    tags: ["Curtain Wall"],
+    faqs: [
+      { q: "Do you install curtain walls on multi-storey buildings?", a: "Yes. We install stick curtain wall systems on multi-storey buildings, including a facade opposite the American Embassy in Abuja (2022) and blocks at Obafemi Awolowo University (2025)." },
+      { q: "Can you repair or re-glaze an existing facade?", a: "Yes. We carry out facade repairs and re-glazing as well as new installations." },
+    ],
+  },
+  "glass-partitions": {
+    page: "frameless-glass-partitions-abuja",
+    h1: "Frameless glass and office partitions in Abuja",
+    seoTitle: "Frameless Glass & Office Partitions in Abuja",
+    intro: "We turn open floors into working offices with frameless glass partitions, aluminium (K-2000) mini partitions and frosted or branded glass doors. Clients include the Nigerian Export Promotion Council (NEPC) and Export House in Abuja.",
+    tags: ["Glass Partitions"],
+    faqs: [
+      { q: "How long does an office partition job take?", a: "Most partition jobs are finished in one to two days on site, after measurement and fabrication." },
+      { q: "Can you reuse our existing partition materials?", a: "Often, yes. Where profiles, doors and glass are in good condition we reuse them, which lowers the cost." },
+    ],
+  },
+  "showers-railings": {
+    page: "shower-cubicles-glass-railings-abuja",
+    h1: "Shower cubicles, glass railings and balustrades in Abuja",
+    seoTitle: "Glass Shower Cubicles & Railings in Abuja",
+    intro: "Bespoke glass for bathrooms, stairs and balconies: fixed-panel shower screens, hinged and sliding shower doors, glass stair railings, balcony balustrades and decorative privacy screens.",
+    tags: ["Shower & Interior Glass"],
+    faqs: [
+      { q: "Which shower cubicle styles do you offer?", a: "Fixed-panel screens, hinged doors and sliding enclosures, including corner cubicles. We measure the bathroom first so the glass fits exactly." },
+      { q: "Do you install glass balustrades for balconies and stairs?", a: "Yes. We install glass railings for stairs and balconies, and decorative laser-cut privacy screens." },
+    ],
+  },
+  "plasterboard-ceilings": {
+    page: "plasterboard-partitions-pop-ceilings-abuja",
+    h1: "Plasterboard partitions and POP ceilings in Abuja",
+    seoTitle: "Plasterboard Partitions & POP Ceilings in Abuja",
+    intro: "Plasterboard walls go up quickly, finish smoothly and can include doors, windows and glass vision panels. We also install gypsum-board POP ceilings for offices, warehouses and homes.",
+    tags: [],
+    faqs: [
+      { q: "Can a plasterboard wall include doors and windows?", a: "Yes. We frame in doors, windows and glass vision panels, board both faces and finish with screeding and taping." },
+      { q: "Do you install POP ceilings?", a: "Yes. Our crews install gypsum-board POP ceilings with a smooth finish." },
+    ],
+  },
+  maintenance: {
+    page: "glazing-repairs-maintenance-abuja",
+    h1: "Glazing repairs and maintenance in Abuja",
+    seoTitle: "Glass & Aluminium Repairs and Maintenance in Abuja",
+    intro: "We keep existing glazing working: broken glass replaced, worn hinges, angles, stoppers and handles changed, and rubber seals renewed, usually in a single visit.",
+    tags: [],
+    faqs: [
+      { q: "Do you repair glazing you did not install?", a: "Yes. We visit, assess the existing windows, doors or partitions, and quote before any work starts." },
+      { q: "What repairs do you handle?", a: "Glass replacement, hinges, stoppers and handles, rubber seals and weatherproofing for aluminium windows, doors and partitions." },
+    ],
+  },
+};
+
+// Case studies at /projects/<slug>/. Client names allowed in public material (owner, 1 Dec 2026).
+// Only facts already recorded for each job: what we did, where, when. No invented scope or figures.
+export const caseStudies = [
+  { slug: "oau-ile-ife-curtain-wall", title: "Curtain wall and windows, Obafemi Awolowo University", client: "Obafemi Awolowo University (OAU)", location: "Ile-Ife, Osun State", year: "2025", service: "curtain-wall", images: ["/images/oau-curtain-wall.jpg", "/images/oau-block-front.jpg", "/images/oau-block-side.jpg"], summary: "Curtain wall glazing and aluminium window blocks for university buildings at OAU, Ile-Ife, delivered outside our home base in Abuja." },
+  { slug: "nepc-abuja-glass-partitions", title: "Frameless glass partitions, NEPC Abuja", client: "Nigerian Export Promotion Council (NEPC)", location: "Abuja", year: "2021", service: "glass-partitions", images: ["/images/nepc-partition.jpg", "/images/nepc-office.jpg"], summary: "Frameless glass partitions and glass doors that turned open floor space into bright, separate offices." },
+  { slug: "export-house-abuja-doors-office", title: "Entrance doors and office fit-out, Export House", client: "Export House (EEFP)", location: "Abuja", year: "2021", service: "glass-partitions", images: ["/images/eefp-entrance-doors.jpg", "/images/eefp-office.jpg"], summary: "Branded glass entrance swing doors and an office glass fit-out." },
+  { slug: "ministers-quarters-sunroom", title: "Sunroom glazing, Ministers Quarters", client: "Private residence, Ministers Quarters", location: "FCT", year: "2025", service: "windows-doors", images: ["/images/ministers-sunroom.jpg", "/images/ministers-sunroom-install.jpg"], summary: "An aluminium-and-glass sunroom, from installation to the finished room." },
+  { slug: "curtain-wall-american-embassy-area", title: "Curtain wall facade, opposite the American Embassy", client: "Multi-storey office building", location: "Abuja", year: "2022", service: "curtain-wall", images: ["/images/curtain-wall-abuja.jpg"], summary: "A full curtain wall facade on a multi-storey building opposite the American Embassy in Abuja." },
+  { slug: "kabusa-auditorium-curtain-wall", title: "Auditorium curtain wall, Kabusa", client: "Auditorium", location: "FCT", year: "2017–2019", service: "curtain-wall", images: ["/images/kabusa-auditorium.jpg", "/images/kabusa-install.jpg"], summary: "A large auditorium curtain wall, from installation to completion." },
+  { slug: "katampe-residence-glazing", title: "Residence glazing, Katampe Extension", client: "Private residence", location: "Katampe Extension, Abuja", year: "2019", service: "windows-doors", images: ["/images/katampe-residence.jpg", "/images/katampe-balconies.jpg"], summary: "Windows, glass balconies and decorative screens for a family home." },
+  { slug: "gwarinpa-school-windows", title: "School windows and balconies, Gwarinpa", client: "School", location: "Gwarinpa, Abuja", year: "2025", service: "windows-doors", images: ["/images/folton-school.jpg", "/images/folton-school-balcony.jpg"], summary: "Aluminium windows and balcony glazing for a school building." },
+];

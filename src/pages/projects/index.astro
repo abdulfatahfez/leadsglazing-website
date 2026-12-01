@@ -1,14 +1,26 @@
 ---
-import Base from "../layouts/Base.astro";
-import Img from "../components/Img.astro";
-import PageHero from "../components/PageHero.astro";
-import { projects } from "../data/site.js";
+import Base from "../../layouts/Base.astro";
+import Img from "../../components/Img.astro";
+import PageHero from "../../components/PageHero.astro";
+import { projects, caseStudies } from "../../data/site.js";
 const tags = ["All", ...new Set(projects.map((p) => p.tag))];
 ---
 <Base title="Glazing Projects in Abuja &amp; Across Nigeria" description="Glass and aluminium projects by Leads Glazing: curtain walls, residences, office partitions and more across Abuja and beyond.">
   <PageHero eyebrow="Our work" before="Featured" mark="projects" sub="A selection of facades, homes and interiors we have glazed. Photos are from our own sites." />
   <section class="section">
     <div class="container">
+      <h2 class="h3 cs-h">Case studies</h2>
+      <ul class="cs">
+        {caseStudies.map((c) => (
+          <li><a href={`/projects/${c.slug}/`}>
+            <Img src={c.images[0]} alt={c.title} sizes="(max-width: 700px) 50vw, 25vw" />
+            <span class="tag">{c.client}</span>
+            <strong>{c.title}</strong>
+            <span class="muted">{c.location} · {c.year}</span>
+          </a></li>
+        ))}
+      </ul>
+      <h2 class="h3 cs-h">All photos</h2>
       <div class="filters reveal" role="group" aria-label="Filter projects">
         {tags.map((t, i) => <button class={`chip ${i === 0 ? "on" : ""}`} data-tag={t}>{t}</button>)}
       </div>
@@ -37,6 +49,13 @@ const tags = ["All", ...new Set(projects.map((p) => p.tag))];
   </script>
 </Base>
 <style>
+  .cs-h { margin-bottom: 20px; }
+  .cs { list-style: none; padding: 0; margin: 0 0 56px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .cs a { display: flex; flex-direction: column; gap: 6px; background: var(--jungle); border-radius: 12px; overflow: hidden; padding-bottom: 14px; height: 100%; }
+  .cs a > :not(img) { padding: 0 14px; }
+  .cs img { width: 100%; aspect-ratio: 4/3; object-fit: cover; margin-bottom: 6px; }
+  .cs a:hover strong { color: var(--gold); }
+  @media (max-width: 900px) { .cs { grid-template-columns: 1fr 1fr; } }
   .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; }
   .chip { background: none; border: 1px solid var(--thunder); color: var(--gainsboro); font: inherit; font-size: 14px; padding: 9px 18px; border-radius: 999px; cursor: pointer; }
   .chip.on, .chip:hover { background: var(--soapstone); color: var(--onyx); border-color: var(--soapstone); }

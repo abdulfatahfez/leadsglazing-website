@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Img from "../components/Img.astro";
-import { company, services, projects, process, faqs } from "../data/site.js";
+import { company, services, servicePages, projects, process, faqs } from "../data/site.js";
 const featured = projects.slice(0, 6);
 ---
 <Base>
@@ -66,7 +66,7 @@ const featured = projects.slice(0, 6);
       </div>
       <div class="mosaic">
         {services.map((s, i) => (
-          <a href={`/services/#${s.slug}`} class={`tile t${i + 1} reveal`}>
+          <a href={`/services/${servicePages[s.slug].page}/`} class={`tile t${i + 1} reveal`}>
             <Img src={s.image} alt={`${s.title} by Leads Glazing`} sizes={i === 0 ? "(max-width: 700px) 100vw, 50vw" : "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw"} />
             <div class="cap">
               <span class="tnum">{String(i + 1).padStart(2, "0")}</span>

@@ -1,8 +1,8 @@
 ---
 import "../styles/global.css";
 import Img from "../components/Img.astro";
-import { company, nav, services } from "../data/site.js";
-const { title, description = "Leads Glazing supplies and installs aluminium windows and doors, curtain walls, frameless glass partitions and shower glass in Abuja, Bida and across Nigeria. 9+ years' experience.", image = "/og-image.jpg" } = Astro.props;
+import { company, nav, services, servicePages, hours, foundingDate, geo, profiles } from "../data/site.js";
+const { title, description = "Leads Glazing supplies and installs aluminium windows and doors, curtain walls, frameless glass partitions and shower glass in Abuja, Bida and across Nigeria. 9+ years' experience.", image = "/og-image.jpg", extraLd = [] } = Astro.props;
 const fullTitle = title ? `${title} | Leads Glazing` : "Leads Glazing | Aluminium Windows, Curtain Walls & Glass in Abuja";
 const site = "https://leadsglazing.com";
 const canonical = new URL(Astro.url.pathname, site).href;
@@ -23,13 +23,18 @@ const ld = {
       telephone: "+234" + company.phone.slice(1),
       email: company.email,
       founder: { "@type": "Person", name: company.ceo, jobTitle: company.ceoTitle },
-      sameAs: [company.instagram],
+      foundingDate,
+      sameAs: profiles,
+      geo: { "@type": "GeoCoordinates", latitude: geo.abuja.lat, longitude: geo.abuja.lng },
+      openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: hours.days, opens: hours.opens, closes: hours.closes }],
       areaServed: ["Abuja", "Federal Capital Territory", "Niger State", "Nigeria"],
       address: { "@type": "PostalAddress", streetAddress: "Uoo Complex, Jabi", addressLocality: "Abuja", addressRegion: "FCT", addressCountry: "NG" },
-      location: company.offices.map((o) => ({ "@type": "Place", name: `Leads Glazing ${o.city} office`, address: { "@type": "PostalAddress", streetAddress: o.address, addressLocality: o.city, addressCountry: "NG" } })),
-      hasOfferCatalog: { "@type": "OfferCatalog", name: "Glazing services", itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, description: s.short, url: `${site}/services/#${s.slug}` } })) },
+      location: company.offices.map((o) => ({ "@type": "Place", name: `Leads Glazing ${o.city} office`, address: { "@type": "PostalAddress", streetAddress: o.address, addressLocality: o.city, addressCountry: "NG" }, geo: { "@type": "GeoCoordinates", latitude: geo[o.city.toLowerCase()].lat, longitude: geo[o.city.toLowerCase()].lng } })),
+      department: { "@id": `${site}/bida/#office` },
+      hasOfferCatalog: { "@type": "OfferCatalog", name: "Glazing services", itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, description: s.short, url: `${site}/services/${servicePages[s.slug].page}/` } })) },
     },
     { "@type": "WebSite", "@id": `${site}/#website`, url: site, name: company.name, alternateName: ["LeadsGlazing", "leadsglazing.com"], publisher: { "@id": `${site}/#business` } },
+    ...extraLd,
   ],
 };
 const wa = `https://wa.me/${company.phoneIntl}?text=${encodeURIComponent("Hello Leads Glazing, I'd like a quote for")}`;
@@ -118,11 +123,12 @@ const wa = `https://wa.me/${company.phoneIntl}?text=${encodeURIComponent("Hello 
         </div>
         <div>
           <h4>Services</h4>
-          <ul>{services.slice(0, 5).map((s) => <li><a href={`/services/#${s.slug}`}>{s.title}</a></li>)}</ul>
+          <ul>{services.slice(0, 5).map((s) => <li><a href={`/services/${servicePages[s.slug].page}/`}>{s.title}</a></li>)}</ul>
         </div>
         <div>
           <h4>Offices</h4>
-          <ul>{company.offices.map((o) => <li>{o.address}</li>)}</ul>
+          <ul>{company.offices.map((o) => <li>{o.city === "Bida" ? <a href="/bida/">{o.address}</a> : o.address}</li>)}</ul>
+          <p class="footer-hours">{hours.text}</p>
         </div>
         <div>
           <h4>Contact</h4>

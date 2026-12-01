@@ -1,8 +1,8 @@
 ---
-import Base from "../layouts/Base.astro";
-import Img from "../components/Img.astro";
-import PageHero from "../components/PageHero.astro";
-import { services } from "../data/site.js";
+import Base from "../../layouts/Base.astro";
+import Img from "../../components/Img.astro";
+import PageHero from "../../components/PageHero.astro";
+import { services, servicePages } from "../../data/site.js";
 ---
 <Base title="Glazing Services in Abuja: Windows, Curtain Walls, Partitions" description="Aluminium windows and doors, curtain walling, frameless glass partitions, shower cubicles, plasterboard partitions and POP ceilings in Abuja and Bida.">
   <PageHero eyebrow="What we do" before="Our" mark="services" sub="Supply, fabrication and installation of glass and aluminium systems for homes, offices and institutions, from one team." />
@@ -13,10 +13,13 @@ import { services } from "../data/site.js";
           <Img src={s.image} alt={s.title} loading={i < 2 ? "eager" : "lazy"} sizes="(max-width: 900px) 100vw, 50vw" />
           <div class="svc-copy">
             <span class="num">{String(i + 1).padStart(3, "0")}</span>
-            <h2 class="h3">{s.title}</h2>
+            <h2 class="h3"><a href={`/services/${servicePages[s.slug].page}/`}>{s.title}</a></h2>
             <p class="lead">{s.body}</p>
             <ul>{s.points.map((p) => <li>{p}</li>)}</ul>
-            <a class="btn btn-light" href={`/contact/?service=${encodeURIComponent(s.title)}`}>Get a quote</a>
+            <div class="row-actions">
+              <a class="btn btn-light" href={`/services/${servicePages[s.slug].page}/`}>Full details</a>
+              <a class="btn btn-outline" href={`/contact/?service=${encodeURIComponent(s.title)}`}>Get a quote</a>
+            </div>
           </div>
         </article>
       ))}
@@ -29,6 +32,7 @@ import { services } from "../data/site.js";
   .svc-row.flip img { order: 2; }
   .svc-row img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 14px; }
   .svc-copy { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .row-actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .num { color: var(--gold); font-variant-numeric: tabular-nums; }
   .svc-copy ul { margin: 0 0 8px; padding: 0; list-style: none; display: grid; gap: 10px; width: 100%; }
   .svc-copy li { padding: 12px 0; border-bottom: 1px solid var(--jungle); color: var(--gainsboro); }

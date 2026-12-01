@@ -1,0 +1,73 @@
+---
+// One page per case study, from `caseStudies` in src/data/site.js.
+import Base from "../../layouts/Base.astro";
+import Img from "../../components/Img.astro";
+import { company, services, servicePages, caseStudies } from "../../data/site.js";
+
+export function getStaticPaths() {
+  return caseStudies.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const svc = services.find((s) => s.slug === c.service);
+const svcUrl = `/services/${servicePages[c.service].page}/`;
+const site = "https://leadsglazing.com";
+const url = `${site}/projects/${c.slug}/`;
+const more = caseStudies.filter((x) => x.slug !== c.slug).slice(0, 3);
+const extraLd = [
+  { "@type": "CreativeWork", "@id": `${url}#project`, name: c.title, about: svc.title, description: `${c.summary} ${c.location}, ${c.year}.`, url, dateCreated: c.year.slice(0, 4), locationCreated: { "@type": "Place", name: c.location }, image: c.images.map((i) => `${site}${i}`), creator: { "@id": `${site}/#business` } },
+  { "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${site}/` },
+    { "@type": "ListItem", position: 2, name: "Projects", item: `${site}/projects/` },
+    { "@type": "ListItem", position: 3, name: c.title, item: url },
+  ] },
+];
+---
+<Base title={`${c.title} (${c.year})`} description={`${c.summary} ${c.location}, ${c.year}. ${svc.title} by Leads Glazing.`} image={c.images[0]} extraLd={extraLd}>
+  <section class="section case">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/projects/">Projects</a> / <span>{c.title}</span></nav>
+      <h1 class="h2">{c.title}</h1>
+      <dl class="facts">
+        <div><dt>Client</dt><dd>{c.client}</dd></div>
+        <div><dt>Location</dt><dd>{c.location}</dd></div>
+        <div><dt>Year</dt><dd>{c.year}</dd></div>
+        <div><dt>Service</dt><dd><a href={svcUrl}>{svc.title}</a></dd></div>
+      </dl>
+      <p class="lead">{c.summary}</p>
+      <div class={`photos n${c.images.length}`}>
+        {c.images.map((im, i) => <Img src={im} alt={`${c.title}, photo ${i + 1}`} loading={i === 0 ? "eager" : "lazy"} sizes="(max-width: 700px) 100vw, 50vw" />)}
+      </div>
+      <div class="cta">
+        <p class="lead">Planning something similar? We visit, measure and send an itemised quote.</p>
+        <div class="actions">
+          <a class="btn btn-light" href={`/contact/?service=${encodeURIComponent(svc.title)}`}>Request a quote</a>
+          <a class="btn btn-outline" href={svcUrl}>About {svc.title.toLowerCase()}</a>
+        </div>
+      </div>
+      <h2 class="h3 more-h">More projects</h2>
+      <ul class="more">{more.map((m) => <li><a href={`/projects/${m.slug}/`}>{m.title} <span>{m.year}</span></a></li>)}</ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .case .container { display: flex; flex-direction: column; gap: 22px; }
+  .crumbs { font-size: 14px; color: var(--grey); }
+  .crumbs a:hover { color: var(--gold); }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 0; }
+  .facts div { background: var(--jungle); border-radius: 12px; padding: 14px 16px; }
+  .facts dt { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+  .facts dd { margin: 6px 0 0; }
+  .facts a { text-decoration: underline; }
+  .photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .photos.n1 { grid-template-columns: minmax(0, 640px); }
+  .photos.n3 { grid-template-columns: repeat(3, 1fr); }
+  .photos img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 12px; }
+  .cta { background: var(--jungle); border-radius: 16px; padding: clamp(22px, 4vw, 36px); display: flex; flex-direction: column; gap: 16px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .more-h { margin-top: 24px; }
+  .more { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+  .more a { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--jungle); }
+  .more a:hover { color: var(--gold); }
+  .more span { color: var(--grey); }
+  @media (max-width: 809px) { .facts { grid-template-columns: 1fr 1fr; } .photos, .photos.n3 { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,59 @@
+---
+// Bida, Niger State office page (address and map point from the owner, 30 Nov 2026).
+import Base from "../layouts/Base.astro";
+import Img from "../components/Img.astro";
+import { company, services, servicePages, hours, geo } from "../data/site.js";
+const site = "https://leadsglazing.com";
+const office = company.offices.find((o) => o.city === "Bida");
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${geo.bida.lat},${geo.bida.lng}`;
+const wa = `https://wa.me/${company.phoneIntl}?text=${encodeURIComponent("Hello Leads Glazing (Bida office), I'd like a quote for")}`;
+const extraLd = [
+  { "@type": "HomeAndConstructionBusiness", "@id": `${site}/bida/#office`, name: "Leads Glazing", url: `${site}/bida/`, telephone: "+234" + company.phone.slice(1), email: company.email, image: `${site}/og-image.jpg`, parentOrganization: { "@id": `${site}/#business` },
+    address: { "@type": "PostalAddress", streetAddress: "Opposite Federal Polytechnic Big Gate", addressLocality: "Bida", addressRegion: "Niger State", addressCountry: "NG" },
+    geo: { "@type": "GeoCoordinates", latitude: geo.bida.lat, longitude: geo.bida.lng }, hasMap: mapUrl,
+    openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: hours.days, opens: hours.opens, closes: hours.closes }],
+    areaServed: ["Bida", "Niger State", "Minna", "Nigeria"] },
+];
+---
+<Base title="Glazing in Bida, Niger State: Aluminium Windows, Doors & Glass" description={`Leads Glazing's Bida office, opposite the Federal Polytechnic Big Gate. Aluminium windows and doors, glass partitions, curtain walls and repairs across Niger State. Call ${company.phone}.`} extraLd={extraLd}>
+  <section class="section bida">
+    <div class="container grid">
+      <div class="copy">
+        <p class="eyebrow">Bida, Niger State</p>
+        <h1 class="h2">Leads Glazing in <span class="mark">Bida</span></h1>
+        <p class="lead">Our Bida office serves homes, schools, offices and institutions across Niger State with the same supply, fabrication and installation service as our Abuja head office.</p>
+        <dl class="facts">
+          <div><dt>Address</dt><dd>{office.address}</dd></div>
+          <div><dt>Hours</dt><dd>{hours.text}</dd></div>
+          <div><dt>Phone / WhatsApp</dt><dd><a href={`tel:${company.phone}`}>{company.phone}</a></dd></div>
+          <div><dt>Email</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a></dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn btn-light" href={wa} target="_blank" rel="noopener">WhatsApp us</a>
+          <a class="btn btn-outline" href={mapUrl} target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
+      </div>
+      <Img src="/images/folton-school.jpg" alt="School windows and balconies glazed by Leads Glazing" loading="eager" sizes="(max-width: 900px) 100vw, 45vw" class="photo" />
+    </div>
+    <div class="container svc">
+      <h2 class="h3">Services from our Bida office</h2>
+      <ul>{services.map((s) => <li><a href={`/services/${servicePages[s.slug].page}/`}><strong>{s.title}</strong><span>{s.short}</span></a></li>)}</ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .copy { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+  .photo { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 14px; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; width: 100%; }
+  .facts div { background: var(--jungle); border-radius: 12px; padding: 14px 16px; }
+  .facts dt { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+  .facts dd { margin: 6px 0 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .svc { margin-top: clamp(48px, 7vw, 88px); }
+  .svc ul { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .svc a { display: flex; flex-direction: column; gap: 6px; background: var(--jungle); border-radius: 12px; padding: 18px; height: 100%; }
+  .svc a:hover strong { color: var(--gold); }
+  .svc span { color: var(--grey); font-size: 14px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .svc ul { grid-template-columns: 1fr; } .facts { grid-template-columns: 1fr; } }
+</style>

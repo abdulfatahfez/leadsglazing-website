@@ -1,0 +1,151 @@
+---
+// One page per service, built from `services` + `servicePages` in src/data/site.js.
+import Base from "../../layouts/Base.astro";
+import Img from "../../components/Img.astro";
+import { company, services, servicePages, projects, caseStudies, process, hours } from "../../data/site.js";
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { page: servicePages[s.slug].page }, props: { slug: s.slug } }));
+}
+const { slug } = Astro.props;
+const s = services.find((x) => x.slug === slug);
+const p = servicePages[slug];
+const site = "https://leadsglazing.com";
+const url = `${site}/services/${p.page}/`;
+const gallery = projects.filter((x) => p.tags.includes(x.tag)).slice(0, 6);
+const studies = caseStudies.filter((c) => c.service === slug);
+const others = services.filter((x) => x.slug !== slug);
+const faqs = [
+  ...p.faqs,
+  { q: "Do you visit the site before quoting?", a: "Yes. Every quote starts with a site visit and measurement, then an itemised quote covering materials, labour, transport and timeline." },
+  { q: "Which areas do you cover?", a: `Abuja and the FCT from our office at Uoo Complex, Jabi, and Niger State from our Bida office. We also take projects elsewhere in Nigeria. Call or WhatsApp ${company.phone}.` },
+];
+const extraLd = [
+  { "@type": "Service", "@id": `${url}#service`, name: s.title, serviceType: s.title, description: p.intro, url, areaServed: ["Abuja", "Federal Capital Territory", "Niger State", "Nigeria"], provider: { "@id": `${site}/#business` }, image: `${site}${s.image}` },
+  { "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+  { "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${site}/` },
+    { "@type": "ListItem", position: 2, name: "Services", item: `${site}/services/` },
+    { "@type": "ListItem", position: 3, name: s.title, item: url },
+  ] },
+];
+const wa = `https://wa.me/${company.phoneIntl}?text=${encodeURIComponent(`Hello Leads Glazing, I'd like a quote for ${s.title.toLowerCase()}.`)}`;
+---
+<Base title={p.seoTitle} description={`${p.intro.split(". ")[0]}. Site visit and itemised quote. Call or WhatsApp ${company.phone}.`} image={s.image} extraLd={extraLd}>
+  <section class="svc-hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/services/">Services</a> / <span>{s.title}</span></nav>
+        <h1 class="h2">{p.h1}</h1>
+        <p class="lead">{p.intro}</p>
+        <div class="actions">
+          <a class="btn btn-light" href={`/contact/?service=${encodeURIComponent(s.title)}`}>Request a quote</a>
+          <a class="btn btn-outline" href={wa} target="_blank" rel="noopener">WhatsApp {company.phone}</a>
+        </div>
+      </div>
+      <Img src={s.image} alt={`${s.title} by Leads Glazing`} loading="eager" fetchpriority="high" sizes="(max-width: 900px) 100vw, 50vw" class="hero-img" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-col">
+      <div>
+        <h2 class="h3">What we do</h2>
+        <p class="lead">{s.body}</p>
+      </div>
+      <ul class="points">{s.points.map((pt) => <li>{pt}</li>)}</ul>
+    </div>
+  </section>
+
+  {gallery.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <h2 class="h3">Recent {s.title.toLowerCase()} work</h2>
+        <div class="gallery">
+          {gallery.map((g) => (
+            <figure>
+              <Img src={g.image} alt={`${g.title}, ${g.location}`} sizes="(max-width: 700px) 50vw, 33vw" />
+              <figcaption><strong>{g.title}</strong><span>{g.location}{g.year && ` · ${g.year}`}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+        {studies.length > 0 && (
+          <ul class="study-links">{studies.map((c) => <li><a href={`/projects/${c.slug}/`}>{c.title} ({c.year}) ↗</a></li>)}</ul>
+        )}
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container">
+      <h2 class="h3">How it works</h2>
+      <ol class="steps">{process.map((st) => <li><span>{st.step}</span><strong>{st.title}</strong><p>{st.text}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container faq">
+      <h2 class="h3">Questions about {s.title.toLowerCase()}</h2>
+      {faqs.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-box">
+      <div>
+        <h2 class="h3">Get a quote in Abuja or Bida</h2>
+        <p class="lead">Uoo Complex, Jabi, Abuja · Opposite Fed Poly Big Gate, Bida. {hours.text}</p>
+      </div>
+      <a class="btn btn-light" href={`/contact/?service=${encodeURIComponent(s.title)}`}>Request a quote</a>
+    </div>
+    <div class="container other">
+      <h2 class="h4">Other services</h2>
+      <ul>{others.map((o) => <li><a href={`/services/${servicePages[o.slug].page}/`}>{o.title}</a></li>)}</ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .svc-hero { padding: clamp(40px, 6vw, 80px) 0 clamp(32px, 4vw, 56px); border-bottom: 1px solid var(--jungle); }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .hero-copy { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+  .crumbs { font-size: 14px; color: var(--grey); }
+  .crumbs a:hover { color: var(--gold); }
+  .hero-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 14px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); }
+  .two-col div { display: flex; flex-direction: column; gap: 16px; }
+  .points { margin: 0; padding: 0; list-style: none; }
+  .points li { padding: 14px 0; border-bottom: 1px solid var(--jungle); color: var(--gainsboro); }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+  .gallery figure { margin: 0; background: var(--jungle); border-radius: 12px; overflow: hidden; }
+  .gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .gallery figcaption { padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: var(--grey); }
+  .gallery strong { color: var(--soapstone); font-weight: 500; }
+  .study-links { margin: 20px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px 24px; }
+  .study-links a { color: var(--gold); }
+  .steps { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .steps li { background: var(--jungle); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .steps span { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .steps p { color: var(--grey); font-size: 15px; margin: 0; }
+  .faq { display: flex; flex-direction: column; gap: 4px; }
+  .faq details, .faq h2 { max-width: 860px; width: 100%; }
+  .faq h2 { margin-bottom: 16px; }
+  .faq details { border-bottom: 1px solid var(--jungle); padding: 18px 0; }
+  .faq summary { cursor: pointer; font-size: 18px; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; float: right; color: var(--gold); }
+  .faq details[open] summary::after { content: "–"; }
+  .faq p { color: var(--gainsboro); margin: 12px 0 0; }
+  .contact-box { display: flex; justify-content: space-between; align-items: center; gap: 24px; background: var(--jungle); border-radius: 16px; padding: clamp(24px, 4vw, 40px); }
+  .contact-box div { display: flex; flex-direction: column; gap: 10px; }
+  .other { margin-top: 48px; }
+  .other ul { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .other a { display: inline-block; border: 1px solid var(--thunder); border-radius: 999px; padding: 8px 16px; font-size: 14px; }
+  .other a:hover { border-color: var(--gold); color: var(--gold); }
+  @media (max-width: 900px) {
+    .hero-grid, .two-col { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .contact-box { flex-direction: column; align-items: flex-start; }
+  }
+</style>

@@ -1,5 +1,5 @@
 // A plain-text summary for AI assistants (ChatGPT, Claude, Perplexity, Gemini), built from site data.
-import { company, services, projects, faqs } from "../data/site.js";
+import { company, services, servicePages, caseStudies, faqs, hours, foundingDate } from "../data/site.js";
 export function GET() {
   const t = `# ${company.name}
 
@@ -11,13 +11,16 @@ export function GET() {
 - Website: https://leadsglazing.com
 - Instagram: ${company.instagramHandle}
 ${company.offices.map((o) => `- ${o.city} office: ${o.address}`).join("\n")}
+- Opening hours: ${hours.text}
+- Founded: ${foundingDate.slice(0, 4)}
+- Bida office page: https://leadsglazing.com/bida/
 - Managing Director / CEO: ${company.ceo}
 
 ## Services
-${services.map((s) => `- [${s.title}](https://leadsglazing.com/services#${s.slug}): ${s.short}`).join("\n")}
+${services.map((s) => `- [${s.title}](https://leadsglazing.com/services/${servicePages[s.slug].page}/): ${s.short}`).join("\n")}
 
-## Selected projects
-${projects.filter((p) => p.year).map((p) => `- ${p.title}, ${p.location} (${p.year})`).join("\n")}
+## Case studies
+${caseStudies.map((c) => `- [${c.title}](https://leadsglazing.com/projects/${c.slug}/): ${c.client}, ${c.location}, ${c.year}. ${c.summary}`).join("\n")}
 
 ## FAQ
 ${faqs.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}

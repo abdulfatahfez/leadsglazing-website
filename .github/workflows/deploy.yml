@@ -37,3 +37,14 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  indexnow:
+    # Tells Bing (and through it ChatGPT/Copilot search) that every page in the sitemap may have changed.
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping IndexNow with all sitemap URLs
+        run: |
+          sleep 30
+          URLS=$(curl -fsSL https://leadsglazing.com/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | jq -R . | jq -s .)
+          BODY=$(jq -n --argjson urls "$URLS" '{host:"leadsglazing.com",key:"947c4f2b3f62a6d5e36f20fe22f06043",keyLocation:"https://leadsglazing.com/947c4f2b3f62a6d5e36f20fe22f06043.txt",urlList:$urls}')
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json; charset=utf-8" -d "$BODY"
