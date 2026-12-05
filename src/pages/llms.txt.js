@@ -13,6 +13,7 @@ export function GET() {
 ${company.offices.map((o) => `- ${o.city} office: ${o.address}`).join("\n")}
 - Opening hours: ${hours.text}
 - Founded: ${foundingDate.slice(0, 4)}
+- Registered name: ${company.legalName} (CAC RC ${company.rcNumber})
 - Bida office page: https://leadsglazing.com/bida/
 - Managing Director / CEO: ${company.ceo}
 

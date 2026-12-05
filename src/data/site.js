@@ -3,6 +3,8 @@
 
 export const company = {
   name: "Leads Glazing",
+  legalName: "Leads Glazing Ltd",
+  rcNumber: "7286171", // CAC registration, confirmed by owner 5 Dec 2026
   tagline: "Elevating Nigerian architecture with premium glass and aluminium.",
   phone: "07031051140",
   phoneIntl: "2347031051140",

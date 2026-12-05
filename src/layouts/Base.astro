@@ -14,6 +14,8 @@ const ld = {
       "@type": "HomeAndConstructionBusiness",
       "@id": `${site}/#business`,
       name: company.name,
+      legalName: company.legalName,
+      identifier: { "@type": "PropertyValue", propertyID: "CAC RC", value: company.rcNumber },
       alternateName: ["Leads Glazing Nigeria", "LeadsGlazing", "Leads Glazing Abuja"],
       slogan: "Architectural Glass & Aluminium Solutions",
       url: site,
@@ -142,7 +144,7 @@ const wa = `https://wa.me/${company.phoneIntl}?text=${encodeURIComponent("Hello 
     </div>
     <div class="wordmark" aria-hidden="true">Leadsglazing</div>
     <div class="footer-bottom container">
-      <span>© {new Date().getFullYear()} Leads Glazing. All rights reserved.</span>
+      <span>© {new Date().getFullYear()} {company.legalName}, RC {company.rcNumber}. All rights reserved.</span>
       <span>Abuja · Bida</span>
     </div>
   </footer>
