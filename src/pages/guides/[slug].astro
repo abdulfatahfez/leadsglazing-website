@@ -69,6 +69,9 @@ const extraLd = [
   .prose :global(ul), .prose :global(ol) { margin: 0 0 16px; padding-left: 22px; }
   .prose :global(li) { margin-bottom: 8px; }
   .prose :global(strong) { color: var(--soapstone); }
+  .prose :global(table) { width: 100%; border-collapse: collapse; margin: 8px 0 24px; font-size: 16px; display: block; overflow-x: auto; }
+  .prose :global(th), .prose :global(td) { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--jungle); vertical-align: top; }
+  .prose :global(th) { color: var(--soapstone); font-weight: 500; background: var(--jungle); }
   .faq { margin-top: 24px; }
   .faq h2 { margin-bottom: 8px; }
   .faq details { border-bottom: 1px solid var(--jungle); padding: 16px 0; }
