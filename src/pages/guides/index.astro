@@ -1,0 +1,34 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Img from "../../components/Img.astro";
+import PageHero from "../../components/PageHero.astro";
+const guides = (await getCollection("guides")).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Glazing Guides: Windows, Curtain Walls, Partitions & Showers in Abuja" description="Plain answers to the questions people ask before hiring a glazier in Abuja: aluminium vs uPVC, curtain wall costs, glass partitions, shower cubicles and plasterboard walls.">
+  <PageHero eyebrow="Guides" before="Before you" mark="build" sub="Straight answers to the questions our clients ask most, from the team that measures, fabricates and installs." />
+  <section class="section">
+    <div class="container">
+      <ul class="list">
+        {guides.map((g) => (
+          <li><a href={`/guides/${g.slug}/`}>
+            <Img src={g.data.image} alt={g.data.title} sizes="(max-width: 700px) 100vw, 33vw" />
+            <strong>{g.data.title}</strong>
+            <span>{g.data.description}</span>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .list a { display: flex; flex-direction: column; gap: 8px; background: var(--jungle); border-radius: 14px; overflow: hidden; padding-bottom: 18px; height: 100%; }
+  .list a > :not(img) { padding: 0 16px; }
+  .list img { width: 100%; aspect-ratio: 4/3; object-fit: cover; margin-bottom: 6px; }
+  .list strong { font-size: 19px; letter-spacing: -0.02em; }
+  .list span { color: var(--grey); font-size: 15px; }
+  .list a:hover strong { color: var(--gold); }
+  @media (max-width: 900px) { .list { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .list { grid-template-columns: 1fr; } }
+</style>

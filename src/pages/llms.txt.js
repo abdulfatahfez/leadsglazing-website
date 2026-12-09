@@ -1,6 +1,8 @@
 // A plain-text summary for AI assistants (ChatGPT, Claude, Perplexity, Gemini), built from site data.
+import { getCollection } from "astro:content";
 import { company, services, servicePages, caseStudies, faqs, hours, foundingDate } from "../data/site.js";
-export function GET() {
+export async function GET() {
+  const guides = (await getCollection("guides")).sort((a, b) => a.data.order - b.data.order);
   const t = `# ${company.name}
 
 > ${company.name} is a Nigerian glass and aluminium company. We supply, fabricate and install architectural glazing for homes, offices and institutions, with ${company.experienceYears}+ years of experience.
@@ -22,6 +24,9 @@ ${services.map((s) => `- [${s.title}](https://leadsglazing.com/services/${servic
 
 ## Case studies
 ${caseStudies.map((c) => `- [${c.title}](https://leadsglazing.com/projects/${c.slug}/): ${c.client}, ${c.location}, ${c.year}. ${c.summary}`).join("\n")}
+
+## Guides
+${guides.map((g) => `- [${g.data.title}](https://leadsglazing.com/guides/${g.slug}/): ${g.data.description}`).join("\n")}
 
 ## FAQ
 ${faqs.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}

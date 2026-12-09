@@ -26,6 +26,7 @@ export const nav = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services/" },
   { label: "Projects", href: "/projects/" },
+  { label: "Guides", href: "/guides/" },
   { label: "About", href: "/about/" },
   { label: "Contact", href: "/contact/" },
 ];
@@ -124,6 +125,8 @@ export const faqs = [
   { q: "Do you work outside Abuja and Niger State?", a: "Yes. Most of our work is in Abuja and the FCT, and we have also delivered projects further afield, such as curtain walls and windows at Obafemi Awolowo University (OAU), Ile-Ife." },
   { q: "How do I get a quote?", a: "Call or WhatsApp 07031051140, email info@leadsglazing.com, or use the contact form on this site. We visit the site, take exact measurements and then send an itemised quote covering materials, labour, transport and timeline." },
   { q: "Do you visit the site before quoting?", a: "Yes. Every quote starts with a site visit and measurement, so the price is based on your real openings, not estimates." },
+  { q: "Do you give a warranty on your work?", a: "Yes. On projects completed within about six months, we cover our workmanship until the site is commissioned. The terms for each job are set out in the quote." },
+  { q: "Do you supply double glazing and uPVC windows?", a: "Yes. We supply single and double glazing, and install uPVC windows on request as well as aluminium. For frameless partitions, showers and balustrades we use 10 mm to 12 mm toughened safety glass, or laminated glass in special cases." },
   { q: "How long has Leads Glazing been in business?", a: "We bring more than 9 years of hands-on glazing experience across homes, offices and institutions." },
 ];
 

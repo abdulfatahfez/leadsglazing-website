@@ -1,4 +1,5 @@
 // Lists every page for Google and Bing. Service and project pages are added from site data.
+import { getCollection } from "astro:content";
 import { services, servicePages, caseStudies } from "../data/site.js";
 const pages = [
   { path: "/", priority: "1.0" },
@@ -10,7 +11,9 @@ const pages = [
   ...services.map((s) => ({ path: `/services/${servicePages[s.slug].page}/`, priority: "0.8" })),
   ...caseStudies.map((c) => ({ path: `/projects/${c.slug}/`, priority: "0.6" })),
 ];
-export function GET() {
+export async function GET() {
+  const guides = await getCollection("guides");
+  pages.push({ path: "/guides/", priority: "0.8" }, ...guides.map((g) => ({ path: `/guides/${g.slug}/`, priority: "0.7" })));
   const today = new Date().toISOString().slice(0, 10);
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

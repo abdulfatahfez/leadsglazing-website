@@ -2,6 +2,7 @@
 // One page per service, built from `services` + `servicePages` in src/data/site.js.
 import Base from "../../layouts/Base.astro";
 import Img from "../../components/Img.astro";
+import { getCollection } from "astro:content";
 import { company, services, servicePages, projects, caseStudies, process, hours } from "../../data/site.js";
 
 export function getStaticPaths() {
@@ -15,6 +16,7 @@ const url = `${site}/services/${p.page}/`;
 const gallery = projects.filter((x) => p.tags.includes(x.tag)).slice(0, 6);
 const studies = caseStudies.filter((c) => c.service === slug);
 const others = services.filter((x) => x.slug !== slug);
+const guides = (await getCollection("guides")).filter((g) => g.data.service === slug);
 const faqs = [
   ...p.faqs,
   { q: "Do you visit the site before quoting?", a: "Yes. Every quote starts with a site visit and measurement, then an itemised quote covering materials, labour, transport and timeline." },
@@ -72,6 +74,15 @@ const wa = `https://wa.me/${company.phoneIntl}?text=${encodeURIComponent(`Hello 
         {studies.length > 0 && (
           <ul class="study-links">{studies.map((c) => <li><a href={`/projects/${c.slug}/`}>{c.title} ({c.year}) ↗</a></li>)}</ul>
         )}
+      </div>
+    </section>
+  )}
+
+  {guides.length > 0 && (
+    <section class="section">
+      <div class="container guide-box">
+        <span class="eyebrow">Guide</span>
+        {guides.map((g) => <a href={`/guides/${g.slug}/`}><strong>{g.data.title}</strong><span>{g.data.description}</span></a>)}
       </div>
     </section>
   )}
@@ -136,6 +147,11 @@ const wa = `https://wa.me/${company.phoneIntl}?text=${encodeURIComponent(`Hello 
   .faq summary::after { content: "+"; float: right; color: var(--gold); }
   .faq details[open] summary::after { content: "–"; }
   .faq p { color: var(--gainsboro); margin: 12px 0 0; }
+  .guide-box { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--thunder); border-radius: 16px; padding: clamp(20px, 3vw, 32px); }
+  .guide-box a { display: flex; flex-direction: column; gap: 6px; }
+  .guide-box strong { font-size: 20px; }
+  .guide-box a:hover strong { color: var(--gold); }
+  .guide-box span { color: var(--grey); }
   .contact-box { display: flex; justify-content: space-between; align-items: center; gap: 24px; background: var(--jungle); border-radius: 16px; padding: clamp(24px, 4vw, 40px); }
   .contact-box div { display: flex; flex-direction: column; gap: 10px; }
   .other { margin-top: 48px; }
