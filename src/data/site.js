@@ -85,6 +85,7 @@ export const services = [
 // Project captions: clients kept private (owner, 18 Nov 2026); locations and years from the owner's Drive folders.
 // The first six appear as "Featured works" on the home page.
 export const projects = [
+  { title: "Glass balustrades & windows", location: "Aiben Home", year: "", image: "/images/aiben-home.jpg", tag: "Windows & Doors" },
   { title: "Curtain wall & windows", location: "OAU, Ile-Ife", year: "2025", image: "/images/oau-curtain-wall.jpg", tag: "Curtain Wall" },
   { title: "Sunroom glazing", location: "Ministers Quarters, FCT", year: "2025", image: "/images/ministers-sunroom.jpg", tag: "Windows & Doors" },
   { title: "Frameless glass partitions", location: "NEPC, Abuja", year: "2021", image: "/images/nepc-partition.jpg", tag: "Glass Partitions" },
