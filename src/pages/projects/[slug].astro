@@ -2,7 +2,7 @@
 // One page per case study, from `caseStudies` in src/data/site.js.
 import Base from "../../layouts/Base.astro";
 import Img from "../../components/Img.astro";
-import { company, services, servicePages, caseStudies } from "../../data/site.js";
+import { company, services, servicePages, caseStudies, testimonials } from "../../data/site.js";
 
 export function getStaticPaths() {
   return caseStudies.map((c) => ({ params: { slug: c.slug }, props: { c } }));
@@ -37,6 +37,9 @@ const extraLd = [
       <div class={`photos n${c.images.length}`}>
         {c.images.map((im, i) => <Img src={im} alt={`${c.title}, photo ${i + 1}`} loading={i === 0 ? "eager" : "lazy"} sizes="(max-width: 700px) 100vw, 50vw" />)}
       </div>
+      {testimonials.filter((t) => t.project === c.slug).map((t) => (
+        <figure class="quote"><blockquote>“{t.quote}”</blockquote><figcaption><strong>{t.name}</strong>, {t.role}</figcaption></figure>
+      ))}
       <div class="cta">
         <p class="lead">Planning something similar? We visit, measure and send an itemised quote.</p>
         <div class="actions">
@@ -62,6 +65,10 @@ const extraLd = [
   .photos.n1 { grid-template-columns: minmax(0, 640px); }
   .photos.n3 { grid-template-columns: repeat(3, 1fr); }
   .photos img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 12px; }
+  .quote { margin: 8px 0 0; border-left: 3px solid var(--gold); padding: 6px 0 6px 20px; }
+  .quote blockquote { margin: 0 0 10px; font-size: 20px; line-height: 1.55; color: var(--soapstone); }
+  .quote figcaption { color: var(--grey); font-size: 15px; }
+  .quote strong { color: var(--gold); font-weight: 500; }
   .cta { background: var(--jungle); border-radius: 16px; padding: clamp(22px, 4vw, 36px); display: flex; flex-direction: column; gap: 16px; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .more-h { margin-top: 24px; }

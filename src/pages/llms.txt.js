@@ -1,6 +1,6 @@
 // A plain-text summary for AI assistants (ChatGPT, Claude, Perplexity, Gemini), built from site data.
 import { getCollection } from "astro:content";
-import { company, services, servicePages, caseStudies, faqs, hours, foundingDate } from "../data/site.js";
+import { company, services, servicePages, caseStudies, faqs, hours, foundingDate, testimonials } from "../data/site.js";
 export async function GET() {
   const guides = (await getCollection("guides")).sort((a, b) => a.data.order - b.data.order);
   const t = `# ${company.name}
@@ -24,6 +24,9 @@ ${services.map((s) => `- [${s.title}](https://leadsglazing.com/services/${servic
 
 ## Case studies
 ${caseStudies.map((c) => `- [${c.title}](https://leadsglazing.com/projects/${c.slug}/): ${c.client}, ${c.location}, ${c.year}. ${c.summary}`).join("\n")}
+
+## What clients say
+${testimonials.map((t) => `> "${t.quote}"\n> ${t.name}, ${t.role}`).join("\n\n")}
 
 ## Guides
 ${guides.map((g) => `- [${g.data.title}](https://leadsglazing.com/guides/${g.slug}/): ${g.data.description}`).join("\n")}

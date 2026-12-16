@@ -1,0 +1,26 @@
+---
+// Client quotes. Real words from real clients only, with their permission (src/data/site.js).
+// Deliberately no Review/AggregateRating schema: Google penalises self-published review stars.
+import { testimonials } from "../data/site.js";
+const { heading = true } = Astro.props;
+---
+<div class="tm">
+  {heading && <h2 class="h2 tm-h">What clients <span class="mark">say</span></h2>}
+  <div class="tm-grid">
+    {testimonials.map((t) => (
+      <figure class="tm-card">
+        <blockquote>“{t.quote}”</blockquote>
+        <figcaption><strong>{t.name}</strong><span>{t.role}</span></figcaption>
+      </figure>
+    ))}
+  </div>
+</div>
+<style>
+  .tm { display: flex; flex-direction: column; gap: 28px; }
+  .tm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .tm-card { margin: 0; background: var(--jungle); border-radius: 16px; padding: clamp(22px, 3vw, 34px); display: flex; flex-direction: column; justify-content: space-between; gap: 22px; border-top: 3px solid var(--gold); }
+  .tm-card blockquote { margin: 0; font-size: clamp(18px, 1.8vw, 21px); line-height: 1.55; color: var(--soapstone); }
+  .tm-card figcaption { display: flex; flex-direction: column; gap: 2px; }
+  .tm-card strong { color: var(--gold); font-weight: 500; }
+  .tm-card span { color: var(--grey); font-size: 14px; }
+</style>

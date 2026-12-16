@@ -237,3 +237,9 @@ export const caseStudies = [
   { slug: "katampe-residence-glazing", title: "Residence glazing, Katampe Extension", client: "Private residence", location: "Katampe Extension, Abuja", year: "2019", service: "windows-doors", images: ["/images/katampe-residence.jpg", "/images/katampe-balconies.jpg"], summary: "Windows, glass balconies and decorative screens for a family home." },
   { slug: "gwarinpa-school-windows", title: "School windows and balconies, Gwarinpa", client: "School", location: "Gwarinpa, Abuja", year: "2025", service: "windows-doors", images: ["/images/folton-school.jpg", "/images/folton-school-balcony.jpg"], summary: "Aluminium windows and balcony glazing for a school building." },
 ];
+
+// Client testimonials (owner sent them in chat, 16 Dec 2026). Real quotes only; light punctuation fixes.
+export const testimonials = [
+  { quote: "It's not even about the cost of the project first of all, but about the availability. You guys are always available and on time. That's what I love about your work.", name: "Engr. Tosin", role: "Polays Construction Ltd", project: "oau-ile-ife-curtain-wall" },
+  { quote: "I love how you infuse technology into your workflow, and that's why I love working with you guys.", name: "Arc. Paul", role: "CEO, Polays Construction Ltd", project: "oau-ile-ife-curtain-wall" },
+];

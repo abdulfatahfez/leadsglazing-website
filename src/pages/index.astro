@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Img from "../components/Img.astro";
+import Testimonials from "../components/Testimonials.astro";
 import { company, services, servicePages, projects, process, faqs } from "../data/site.js";
 const featured = projects.slice(0, 6);
 ---
@@ -117,6 +118,11 @@ const featured = projects.slice(0, 6);
         ))}
       </div>
     </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section">
+    <div class="container reveal"><Testimonials /></div>
   </section>
 
   <!-- FAQ -->
