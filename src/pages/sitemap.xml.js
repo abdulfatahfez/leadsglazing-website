@@ -8,6 +8,7 @@ const pages = [
   { path: "/about/", priority: "0.7" },
   { path: "/contact/", priority: "0.8" },
   { path: "/bida/", priority: "0.8" },
+  { path: "/workings/", priority: "0.7" },
   ...services.map((s) => ({ path: `/services/${servicePages[s.slug].page}/`, priority: "0.8" })),
   ...caseStudies.map((c) => ({ path: `/projects/${c.slug}/`, priority: "0.6" })),
 ];

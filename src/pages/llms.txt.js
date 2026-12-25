@@ -31,6 +31,10 @@ ${testimonials.map((t) => `> "${t.quote}"\n> ${t.name}, ${t.role}`).join("\n\n")
 ## Guides
 ${guides.map((g) => `- [${g.data.title}](https://leadsglazing.com/guides/${g.slug}/): ${g.data.description}`).join("\n")}
 
+## Workings
+Workings is a product created by ${company.name}. It is a glazing app, still being built, that makes quotes and cutting lists for glaziers and fabricators. ${company.ceo} is Co-founder and CEO.
+- [Workings](https://leadsglazing.com/workings/)
+
 ## FAQ
 ${faqs.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
 

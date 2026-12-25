@@ -1,0 +1,26 @@
+---
+// Drawing for the Workings section and page: a window on paper becomes a quote and a cutting list. Not an app screenshot.
+---
+<svg class="wk-art" viewBox="0 0 480 400" role="img" aria-label="Drawing of a window with its width and height marked, leading to a quote and a cutting list">
+  <g fill="none" stroke="#fdfcf5" stroke-width="3">
+    <rect x="70" y="40" width="340" height="190" rx="3" />
+    <rect x="82" y="52" width="164" height="166" />
+    <rect x="234" y="52" width="164" height="166" />
+  </g>
+  <g fill="none" stroke="#666" stroke-width="2"><path d="M110 120l44-44M110 150l74-74M264 120l44-44M264 150l74-74" /></g>
+  <g fill="none" stroke="#d4af5a" stroke-width="2">
+    <path d="M70 256h340M70 248v16M410 248v16M40 40v190M32 40h16M32 230h16" />
+    <path d="M240 278v18M150 296h180M150 296v16M330 296v16" />
+  </g>
+  <g font-family="Geist Variable, sans-serif" font-size="15" fill="#d4af5a" text-anchor="middle">
+    <text x="240" y="274" stroke="#202020" stroke-width="8" paint-order="stroke">Width</text>
+    <text x="24" y="135" transform="rotate(-90 24 135)">Height</text>
+  </g>
+  <g font-family="Geist Variable, sans-serif" font-size="19" font-weight="600" text-anchor="middle">
+    <rect x="70" y="312" width="160" height="56" rx="12" fill="#fdfcf5" /><text x="150" y="347" fill="#121212">Quote</text>
+    <rect x="250" y="312" width="160" height="56" rx="12" fill="#d4af5a" /><text x="330" y="347" fill="#121212">Cutting list</text>
+  </g>
+</svg>
+<style>
+  .wk-art { display: block; width: 100%; height: auto; background: var(--jungle); border-radius: 14px; padding: clamp(12px, 3vw, 32px); }
+</style>
