@@ -1,60 +1,122 @@
 ---
-// Workings, the glazing app (facts from the owner, 25 Dec 2026). It is still being built: no launch date, price or download link until the owner gives one.
+// Workings, the quoting app for fabricators. Copy from the owner's brief (26 Dec 2026). The body follows the Workings house style, not the Leads Glazing one.
+import "@fontsource/audiowide/latin-400.css";
+import "@fontsource-variable/exo-2/wght.css";
 import Base from "../layouts/Base.astro";
 import WorkingsArt from "../components/WorkingsArt.astro";
-import { company } from "../data/site.js";
+import ruler from "../icons/ruler.svg?raw";
+import scissors from "../icons/scissors.svg?raw";
+import grid from "../icons/grid-2x2.svg?raw";
+import clipboard from "../icons/clipboard-list.svg?raw";
+import file from "../icons/file-text.svg?raw";
+import link from "../icons/link.svg?raw";
+import phone from "../icons/smartphone.svg?raw";
 const site = "https://leadsglazing.com";
-const wa = `https://wa.me/${company.phoneIntl}?text=${encodeURIComponent("Hello Leads Glazing, I'd like to know more about Workings")}`;
-const description = "Workings is a product created by Leads Glazing: a glazing app, now being built, that makes quotes and cutting lists for glaziers and aluminium fabricators.";
+const app = "https://app.glazeworkings.com";
+const home = "https://glazeworkings.com";
+const description = "Workings is a product created by Leads Glazing: the estimating app for aluminium and glass fabricators in Nigeria. Type window sizes, get cutting lists, glass layouts and quotes.";
+const steps = [
+  { t: "Measure", d: "Pick the window type and type the width and height. The sketch draws itself as you type, so you can see the window is right before you add it." },
+  { t: "Calculate", d: "Workings works out the deductions and counts every cut, sheet and roll: profiles on 6 m or 5.85 m lengths, glass laid out on the sheet, net, rubber, brush and hardware." },
+  { t: "Quote", d: "Add your prices and your profit, then send a branded quote on WhatsApp or as a PDF. Your client opens it on their phone and can accept it there." },
+];
+const features = [
+  { i: ruler, t: "Live window sketch", d: "See the window drawn to your sizes as you type." },
+  { i: scissors, t: "Cutting list", d: "Every profile cut on standard lengths, with the waste shown." },
+  { i: grid, t: "Glass layout", d: "Glass sizes laid out on the sheet, ready for the glass shop." },
+  { i: clipboard, t: "Material lists", d: "Send your supplier the list on WhatsApp, the way they like to read it." },
+  { i: file, t: "Branded quotes", d: "Your logo, your prices, your profit, in a clean PDF." },
+  { i: link, t: "Client link", d: "Your client sees the total, accepts the quote and follows the work as you tick each step." },
+  { i: phone, t: "Phone or computer", d: "Works in the browser on Android, iPhone and computers." },
+];
+const types = ["Sliding (standard, Ghana and EBM)", "Casement (D/curve and EBM)", "Nets", "Curtain walls"];
 const extraLd = [
-  { "@type": "SoftwareApplication", "@id": `${site}/workings/#app`, name: "Workings", url: `${site}/workings/`, description, applicationCategory: "BusinessApplication", creator: { "@id": `${site}/#business` },
-    audience: { "@type": "Audience", audienceType: "Glaziers and aluminium fabricators" } },
+  { "@type": "SoftwareApplication", "@id": `${site}/workings/#app`, name: "Workings", url: home, sameAs: [app], description, applicationCategory: "BusinessApplication", operatingSystem: "Web browser (Android, iPhone, computer)", creator: { "@id": `${site}/#business` },
+    featureList: features.map((f) => f.t), audience: { "@type": "Audience", audienceType: "Aluminium and glass fabricators, glaziers and window installers" } },
 ];
 ---
-<Base title="Workings: Quotes & Cutting Lists for Glaziers and Fabricators" description={description} extraLd={extraLd}>
-  <section class="section">
-    <div class="container grid">
+<Base title="Workings: Quotes & Cutting Lists for Aluminium Fabricators" description={description} extraLd={extraLd}>
+  <div class="wk">
+    <section class="container hero">
       <div class="copy">
-        <p class="eyebrow">For glaziers and fabricators</p>
-        <h1 class="h2">Meet <span class="mark">Workings</span></h1>
-        <p class="line">Workings is a product created by Leads Glazing.</p>
-        <p class="lead">It’s a glazing app that builds your quotes and cutting lists, so you can spend less of your day on sums and more of it on the job.</p>
-        <p class="lead">We’re still building it, and we’d love to hear from the people it’s for.</p>
+        <img class="logo-wk" src="/workings-logo.svg" width="291" height="118" alt="Workings" />
+        <h1>Your quotes, ready in <em>minutes</em>.</h1>
+        <p class="tagline">Measure. Quote. Done.</p>
+        <p>Workings is the estimating app for aluminium and glass fabricators in Nigeria. Type your window sizes and get the material list, the cutting list, the glass layout and a quote you can send on WhatsApp.</p>
         <div class="actions">
-          <a class="btn btn-light" href={wa} target="_blank" rel="noopener">Ask about Workings</a>
+          <a class="pill main" href={app} target="_blank" rel="noopener">Open Workings</a>
+          <a class="pill" href={home} target="_blank" rel="noopener">Visit glazeworkings.com</a>
         </div>
       </div>
-      <WorkingsArt />
-    </div>
+      <WorkingsArt light />
+    </section>
 
-    <div class="container block">
-      <h2 class="h3">What it does</h2>
-      <div class="cards">
-        <div><h3>Quotes</h3><p>Put together a quote for your customer without starting from a blank page every time.</p></div>
-        <div><h3>Cutting lists</h3><p>Get the list of pieces to cut for the job, ready for you or your workshop.</p></div>
+    <section class="container">
+      <div class="card band">
+        <p class="label">From Leads Glazing</p>
+        <h2>Built by glaziers, for glaziers</h2>
+        <p>Workings is a product created by Leads Glazing. We know the work: measuring on site, cutting lengths in the workshop and sending the client a price the same day. Workings puts all of that in one place, so every fabricator can quote faster and cut with fewer mistakes.</p>
+        <p class="who">Elihu Abdulwahab, Co-founder and CEO of Workings</p>
       </div>
-    </div>
+    </section>
 
-    <div class="container block story">
-      <h2 class="h3">Made by people who do this work</h2>
-      <p class="lead">Leads Glazing measures, fabricates and installs aluminium and glass, so quotes and cutting lists are part of our own week too. Elihu Abdulwahab, Co-founder and CEO, is building Workings for glaziers and fabricators who know that paperwork just as well.</p>
-      <p class="lead">Do you make windows and doors for a living? Send us a message and tell us how you work out your jobs today. We’ll be glad to talk.</p>
-      <p class="contact"><a href={wa} target="_blank" rel="noopener">WhatsApp {company.phone}</a><a href={`mailto:${company.email}?subject=Workings`}>{company.email}</a></p>
-    </div>
-  </section>
+    <section class="container">
+      <h2>How it works</h2>
+      <ol class="cards three">
+        {steps.map((s, i) => <li class="card"><span class="num">{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}
+      </ol>
+    </section>
+
+    <section class="container">
+      <h2>What you get</h2>
+      <ul class="cards">
+        {features.map((f) => <li class="card"><span class="ico" aria-hidden="true" set:html={f.i} /><h3>{f.t}</h3><p>{f.d}</p></li>)}
+      </ul>
+    </section>
+
+    <section class="container">
+      <h2>Window types</h2>
+      <ul class="types">{types.map((t) => <li>{t}</li>)}</ul>
+    </section>
+
+    <section class="container end">
+      <h2>Price your next job with Workings</h2>
+      <p>Open Workings on your phone or computer, add your first window and see the cutting list straight away.</p>
+      <a class="pill main" href={app} target="_blank" rel="noopener">Open Workings</a>
+    </section>
+  </div>
 </Base>
 <style>
-  .grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .wk { background: #F8F9FA; color: #1F2937; font-family: "Exo 2 Variable", system-ui, sans-serif; font-size: 17px; line-height: 1.6; padding: clamp(40px, 6vw, 80px) 0 clamp(56px, 8vw, 104px); }
+  .wk section + section { margin-top: clamp(56px, 7vw, 88px); }
+  .wk h1, .wk h2 { font-family: "Audiowide", system-ui, sans-serif; font-weight: 400; color: #111827; line-height: 1.2; text-wrap: balance; }
+  .wk h1 { font-size: clamp(32px, 4.6vw, 54px); }
+  .wk h1 em { font-style: normal; color: #5B6E72; }
+  .wk h2 { font-size: clamp(24px, 2.8vw, 34px); }
+  .wk h3 { font-weight: 500; font-size: 20px; color: #111827; }
+  .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
   .copy { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
-  .line { font-size: clamp(19px, 2vw, 24px); font-weight: 500; letter-spacing: -.02em; line-height: 1.35; }
+  .logo-wk { width: 170px; height: auto; margin-bottom: 8px; }
+  .tagline { font-size: 21px; font-weight: 500; color: #111827; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
-  .block { margin-top: clamp(48px, 7vw, 88px); }
-  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
-  .cards div { background: var(--jungle); border-radius: 12px; padding: 24px; }
-  .cards h3 { font-size: 20px; color: var(--gold); }
-  .cards p { margin-top: 8px; color: var(--gainsboro); }
-  .story .lead { max-width: 720px; margin-top: 16px; }
-  .contact { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 24px; color: var(--gold); }
-  .contact a:hover { text-decoration: underline; }
-  @media (max-width: 900px) { .grid, .cards { grid-template-columns: 1fr; } }
+  .pill { display: inline-flex; padding: 13px 26px; border-radius: 999px; border: 1px solid #111827; color: #111827; font-weight: 500; }
+  .pill.main { background: #111827; color: #fff; }
+  .pill:hover { opacity: .85; }
+  .pill:focus-visible { outline: 3px solid #5B6E72; outline-offset: 3px; }
+  .card { background: #fff; border-radius: 22px; padding: 26px; }
+  .card p { color: #4B5563; }
+  .band { padding: clamp(28px, 5vw, 56px); display: flex; flex-direction: column; gap: 14px; }
+  .band p { max-width: 760px; }
+  .wk .label { color: #5B6E72; font-size: 15px; font-weight: 500; }
+  .wk .who { color: #6B7280; font-size: 15px; }
+  .cards { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px; }
+  .cards .card { flex: 1 1 250px; }
+  .cards h3 { margin: 14px 0 6px; }
+  .num { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #EFF1F3; color: #111827; font-weight: 500; }
+  .ico { color: #5B6E72; display: block; height: 26px; }
+  .ico :global(svg) { width: 26px; height: 26px; stroke-width: 1.6; }
+  .types { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .types li { background: #EFF1F3; border-radius: 999px; padding: 10px 20px; }
+  .end { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
 </style>

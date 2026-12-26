@@ -15,7 +15,9 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@fontsource-variable/exo-2": "^6.0.0",
     "@fontsource-variable/geist": "^5.1.0",
+    "@fontsource/audiowide": "^6.0.0",
     "astro": "^4.16.18",
     "sharp": "^0.33.5"
   },
